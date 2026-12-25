@@ -8,6 +8,17 @@
 
 ---
 
+## Descargar
+
+- **[Descargar última versión (APK)](https://github.com/miguelavn/FlipperDroid-2.0/releases/latest)**
+- **[Ver todas las versiones](https://github.com/miguelavn/FlipperDroid-2.0/releases)**
+
+| Versión | APK | Cambios |
+|---------|-----|---------|
+| 2.2.0 | [Descargar APK](https://github.com/miguelavn/FlipperDroid-2.0/releases/download/v2.2.0/FlipperDroid-2.0-unlock.apk) | Lector EMV con PAN completo; README en español |
+
+---
+
 ## Descripción general
 
 FlipperDroid convierte un teléfono Android moderno en una alternativa flexible y portátil al Flipper Zero para los protocolos que un teléfono *sí* puede hablar. Sigue un principio rector: **ser honesto sobre las capacidades** — las funciones que necesitan root, un emisor IR, modo monitor o hardware externo lo comprueban y lo indican, en lugar de no hacer nada en silencio.
