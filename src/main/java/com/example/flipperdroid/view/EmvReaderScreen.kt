@@ -169,12 +169,10 @@ fun CardDataDisplay(cardData: EmvCardData) {
                 )
             }
             cardData.pan?.let {
-                // Masquer le PAN sauf les 4 derniers chiffres
-                val masked = if (it.length > 4) "**** **** **** " + it.takeLast(4) else it
                 CardDataRow(
                     icon = Icons.Default.Payment,
                     label = "Card Number",
-                    value = masked
+                    value = it
                 )
             }
             cardData.expiryDate?.let {

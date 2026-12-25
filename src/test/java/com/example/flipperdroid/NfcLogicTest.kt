@@ -170,11 +170,10 @@ class NfcLogicTest {
     }
 
     @Test
-    fun emv_pan_is_masked_in_output() {
+    fun emv_pan_is_shown_in_full() {
         val card = EmvCardData(pan = "4111 1111 1111 1111", expiryDate = "12/30", cardType = "Visa")
-        assertEquals("************1111", card.maskedPan())
-        assertFalse(card.toString().contains("4111"))
-        assertTrue(card.toString().contains("1111"))
+        assertEquals("4111 1111 1111 1111", card.fullPan())
+        assertTrue(card.toString().contains("4111 1111 1111 1111"))
     }
 
     // ---------------------------------------------------------------- Flipper .nfc

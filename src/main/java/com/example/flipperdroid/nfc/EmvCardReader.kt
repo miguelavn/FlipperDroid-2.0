@@ -403,17 +403,17 @@ data class EmvCardData(
 
     fun isComplete(): Boolean = isValid() && !cardType.isNullOrEmpty()
 
-    /** PAN masqué : seuls les 4 derniers chiffres restent visibles. */
-    fun maskedPan(): String? = pan?.let { p ->
+    /** PAN complet tel que lu, groupé par 4 chiffres. */
+    fun fullPan(): String? = pan?.let { p ->
         val digits = p.filter { it.isDigit() }
-        if (digits.length <= 4) "****" else "*".repeat(digits.length - 4) + digits.takeLast(4)
+        if (digits.isEmpty()) null else digits.chunked(4).joinToString(" ")
     }
 
-    /** Représentation sûre (PAN masqué) : ne doit jamais afficher le numéro complet. */
+    /** Représentation lisible incluant le PAN complet. */
     override fun toString(): String {
         val sb = StringBuilder()
         cardType?.let { sb.appendLine("Type: $it") }
-        maskedPan()?.let { sb.appendLine("Card Number: $it") }
+        fullPan()?.let { sb.appendLine("Card Number: $it") }
         expiryDate?.let { sb.appendLine("Expires: $it") }
         cardholderName?.let { sb.appendLine("Cardholder: $it") }
         return sb.toString()
