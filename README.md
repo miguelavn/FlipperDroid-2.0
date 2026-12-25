@@ -1,6 +1,6 @@
 # FlipperDroid
 
-**FlipperDroid** is an Android application developed in Kotlin (Jetpack Compose), inspired by the well-known **Flipper Zero** device. It brings a broad set of wireless and hardware security-testing tools to Android smartphones, leveraging their native radios (NFC, BLE, Wi-Fi, IR) and, where available, root.
+**FlipperDroid** es una aplicación Android desarrollada en Kotlin (Jetpack Compose), inspirada en el conocido dispositivo **Flipper Zero**. Aporta un amplio conjunto de herramientas de pruebas de seguridad inalámbrica y de hardware a los smartphones Android, aprovechando sus radios nativas (NFC, BLE, Wi-Fi, IR) y, cuando está disponible, root.
 
 <p align="center">
   <img src="https://github.com/Jeremiznoo/FlipperDroid/blob/main/src/main/ic_launcher-playstore.png">
@@ -8,120 +8,120 @@
 
 ---
 
-## Overview
+## Descripción general
 
-FlipperDroid turns a modern Android phone into a flexible, portable alternative to a Flipper Zero for the protocols a phone *can* actually speak. It follows one guiding principle: **be honest about capability** — features that need root, an IR blaster, monitor mode or external hardware check for it and say so, instead of silently doing nothing.
+FlipperDroid convierte un teléfono Android moderno en una alternativa flexible y portátil al Flipper Zero para los protocolos que un teléfono *sí* puede hablar. Sigue un principio rector: **ser honesto sobre las capacidades** — las funciones que necesitan root, un emisor IR, modo monitor o hardware externo lo comprueban y lo indican, en lugar de no hacer nada en silencio.
 
 ---
 
-## Features
+## Funciones
 
 ### NFC / RFID (13.56 MHz)
-- **Mifare Classic** read with UID + full dump, and a **key dictionary attack** (common keys).
-- **NDEF** read and **write** (text / URL), tag formatting.
-- **UID cloning** to "magic" cards.
-- Export dumps as plain text or as a Flipper-compatible **`.nfc`** file.
-- **EMV** contactless bank-card reading (PAN masked) and **host-card emulation (HCE)**.
+- **Mifare Classic**: lectura con UID + volcado completo, y **ataque de diccionario de claves** (claves comunes).
+- **NDEF**: lectura y **escritura** (texto / URL), formateo de etiquetas.
+- **Clonado de UID** a tarjetas "magic".
+- Exportación de volcados como texto plano o como archivo **`.nfc`** compatible con Flipper.
+- Lectura de tarjetas bancarias contactless **EMV** (PAN completo) y **emulación de tarjeta host (HCE)**.
 
 ### Bluetooth LE
 - **BLE Spam** — Apple Continuity, Samsung EasySetup, **Microsoft SwiftPair**, **Google Fast Pair**.
-- **BLE Scanner + GATT Explorer** — discover services/characteristics, read / write / subscribe.
-- **BLE Beacon** emitter — iBeacon, Eddystone-URL, custom manufacturer data.
-- **BLE Keyboard (HID)** — the phone acts as a wireless Bluetooth keyboard to a paired PC/tablet.
+- **Escáner BLE + Explorador GATT** — descubre servicios/características, lee / escribe / se suscribe.
+- Emisor **BLE Beacon** — iBeacon, Eddystone-URL, datos de fabricante personalizados.
+- **Teclado BLE (HID)** — el teléfono actúa como teclado inalámbrico Bluetooth para un PC/tablet emparejado.
 
 ### Wi-Fi
-- Network scanning with signal / channel / security.
-- **WiFi Analyzer** — 2.4/5 GHz channel-occupancy graph, plus **MAC spoofing** (root).
-- **Wardriving** — combines Wi-Fi scan + GPS and exports a **Wigle/WiGLE CSV**.
-- **WiFi Deauther** — real deauth needs root + a monitor-mode/injection-capable chipset (rare on phones); the app reports the missing prerequisite honestly.
-- **Evil Portal** — a local hotspot + built-in HTTP server serving a captive login page and capturing submitted credentials (authorized testing only).
+- Escaneo de redes con señal / canal / seguridad.
+- **Analizador WiFi** — gráfico de ocupación de canales 2.4/5 GHz, más **spoofing de MAC** (root).
+- **Wardriving** — combina escaneo Wi-Fi + GPS y exporta un **CSV de Wigle/WiGLE**.
+- **WiFi Deauther** — el deauth real necesita root + un chipset con capacidad de modo monitor/injection (raro en teléfonos); la app informa honestamente del requisito que falta.
+- **Evil Portal** — un hotspot local + servidor HTTP integrado que sirve una página de inicio de sesión cautiva y captura las credenciales enviadas (solo pruebas autorizadas).
 
-### Network tools
-- Bundled **`nmap`** (root), plus pure-socket **ping / port scan / DNS / traceroute**, **Wake-on-LAN**, **ARP table**, and **subnet ping sweep**.
+### Herramientas de red
+- **`nmap`** incluido (root), más **ping / escaneo de puertos / DNS / traceroute** mediante sockets puros, **Wake-on-LAN**, **tabla ARP** y **barrido de ping de subred**.
 
-### Infrared
-- A simple universal TV remote (NEC) with a numeric keypad.
-- An **`.ir` code-database remote**: 13 bundled remotes (LG, Samsung, Sony, TCL, Toshiba, Vizio, Philips, JVC, Panasonic, Roku, Apple TV, Epson projector, generic Coolix A/C), support for **importing Flipper-IRDB `.ir` files**, and a "power sweep". Encoders: NEC, NECext, Samsung32, Sony SIRC, RC5, JVC, Kaseikyo (Panasonic), Apple, Coolix. *(Requires a device with an IR blaster.)*
+### Infrarrojos
+- Un mando universal simple de TV (NEC) con teclado numérico.
+- Un mando con **base de códigos `.ir`**: 13 mandos incluidos (LG, Samsung, Sony, TCL, Toshiba, Vizio, Philips, JVC, Panasonic, Roku, Apple TV, proyector Epson, A/C Coolix genérico), soporte para **importar archivos `.ir` de Flipper-IRDB** y un "barrido de encendido". Codificadores: NEC, NECext, Samsung32, Sony SIRC, RC5, JVC, Kaseikyo (Panasonic), Apple, Coolix. *(Requiere un dispositivo con emisor IR.)*
 
 ### BadUSB
-- A legacy USB-Host attempt, and a real **USB Gadget** implementation (**root** + kernel HID gadget at `/dev/hidgX`) driven by a **DuckyScript** parser.
+- Un intento legacy de USB-Host, y una implementación real de **USB Gadget** (**root** + gadget HID del kernel en `/dev/hidgX`) controlada por un **parser de DuckyScript**.
 
-### Utilities
-- **Skimmer Detector** — flags cheap serial Bluetooth modules (HC-05/HC-06, etc.) used in card skimmers.
-- **QR / Barcode Scanner** (camera).
-- **Password Generator** (cryptographically secure) with QR output.
-- **2FA / TOTP Vault** — RFC 6238 codes, `otpauth://` import, secrets stay on-device.
-- **Flipper File Viewer** — parse and inspect `.nfc`, `.sub`, `.ir` files.
-- **Logs** — central, exportable activity log.
-- Customizable settings (theme, keep-screen-on, …).
+### Utilidades
+- **Detector de skimmers** — detecta módulos Bluetooth serie baratos (HC-05/HC-06, etc.) usados en skimmers de tarjetas.
+- **Escáner de QR / código de barras** (cámara).
+- **Generador de contraseñas** (criptográficamente seguro) con salida en QR.
+- **Bóveda 2FA / TOTP** — códigos RFC 6238, importación `otpauth://`, los secretos se quedan en el dispositivo.
+- **Visor de archivos Flipper** — analiza e inspecciona archivos `.nfc`, `.sub`, `.ir`.
+- **Registros** — registro de actividad central y exportable.
+- Configuración personalizable (tema, mantener pantalla encendida, …).
 
-> Sub-GHz (300–900 MHz), 125 kHz LF RFID, iButton/1-Wire and GPIO are **not** possible on a phone's internal radios — they need external hardware. See [`ANDROID_CAPABILITIES.md`](ANDROID_CAPABILITIES.md).
-
----
-
-## Requirements
-
-- Android 10 or newer recommended (`minSdk` 24; some modules gate themselves to a higher API).
-- **Root** for: `nmap`, Wi-Fi deauth, MAC spoofing, and USB-Gadget BadUSB.
-- Specific hardware for some modules: an **IR blaster** (Infrared), USB Host (legacy BadUSB), BLE, NFC.
-- Tested with LineageOS on a rooted Google Pixel 7.
+> Sub-GHz (300–900 MHz), RFID LF de 125 kHz, iButton/1-Wire y GPIO **no** son posibles con las radios internas de un teléfono — necesitan hardware externo. Ver [`ANDROID_CAPABILITIES.md`](ANDROID_CAPABILITIES.md).
 
 ---
 
-## Usage and Legal Disclaimer
+## Requisitos
 
-**This application is intended strictly for educational, research, and legal penetration-testing purposes.**
-Misuse of this software for unauthorized access, emulation, or attacks on third-party devices or systems is strictly prohibited. The developer is not responsible for any consequences resulting from illegal use. The app shows a legal-acceptance gate on first launch.
+- Android 10 o superior recomendado (`minSdk` 24; algunos módulos se restringen a una API superior).
+- **Root** para: `nmap`, Wi-Fi deauth, spoofing de MAC y BadUSB por USB-Gadget.
+- Hardware específico para algunos módulos: un **emisor IR** (Infrarrojos), USB Host (BadUSB legacy), BLE, NFC.
+- Probado con LineageOS en un Google Pixel 7 rooteado.
 
 ---
 
-## Building
+## Uso y descargo de responsabilidad legal
+
+**Esta aplicación está destinada estrictamente a fines educativos, de investigación y de pruebas de penetración legales.**
+El uso indebido de este software para acceso no autorizado, emulación o ataques a dispositivos o sistemas de terceros está estrictamente prohibido. El desarrollador no se hace responsable de las consecuencias derivadas de un uso ilegal. La app muestra una pantalla de aceptación legal en el primer inicio.
+
+---
+
+## Compilación
 
 ```bash
-./gradlew assembleDebug          # build the debug APK
-./gradlew installDebug           # build + install on a connected device
-./gradlew testDebugUnitTest      # run JVM unit tests (no device needed)
+./gradlew assembleDebug          # compila el APK debug
+./gradlew installDebug           # compila e instala en un dispositivo conectado
+./gradlew testDebugUnitTest      # ejecuta los tests unitarios JVM (no necesita dispositivo)
 ```
 
-`local.properties` must point at your Android SDK (`sdk.dir`). See [`CLAUDE.md`](CLAUDE.md) for architecture notes and [`ROADMAP.md`](ROADMAP.md) for what's implemented and what's next.
+`local.properties` debe apuntar al Android SDK local (`sdk.dir`). Ver [`CLAUDE.md`](CLAUDE.md) para notas de arquitectura y [`ROADMAP.md`](ROADMAP.md) para lo implementado y lo que viene.
 
 ---
 
-## Project Structure
+## Estructura del proyecto
 
 ```
 FlipperDroid/
 ├── src/main/
 │   ├── java/com/example/flipperdroid/
 │   │   ├── Main.kt          # MainActivity + Compose NavHost
-│   │   ├── view/            # one *Screen.kt per feature
-│   │   ├── viewmodel/       # one ViewModel per feature (StateFlow)
-│   │   ├── nfc/             # EMV reader, Mifare utils, HCE service
-│   │   ├── model/           # BLE advertisement engine
-│   │   ├── infrared/        # IR protocol encoders + .ir parser
-│   │   ├── flipper/         # .nfc / .sub file readers-writers
-│   │   ├── security/        # TOTP generator
+│   │   ├── view/            # un *Screen.kt por funcionalidad
+│   │   ├── viewmodel/       # un ViewModel por funcionalidad (StateFlow)
+│   │   ├── nfc/             # lector EMV, utilidades Mifare, servicio HCE
+│   │   ├── model/           # motor de anuncios BLE
+│   │   ├── infrared/        # codificadores de protocolos IR + parser .ir
+│   │   ├── flipper/         # lectores-escritores de archivos .nfc / .sub de Flipper
+│   │   ├── security/        # generador TOTP
 │   │   ├── util/            # AppLog
-│   │   └── ui/theme/        # Compose theme
-│   ├── assets/              # nmap binaries, infrared/*.ir, legal texts
+│   │   └── ui/theme/        # tema Compose
+│   ├── assets/              # binarios de nmap, infrared/*.ir, textos legales
 │   └── AndroidManifest.xml
-├── src/test/                # JVM unit tests (LogicUnitTest)
-├── build.gradle.kts         # Kotlin DSL build configuration
+├── src/test/                # tests unitarios JVM (LogicUnitTest)
+├── build.gradle.kts         # configuración de compilación Kotlin DSL
 └── gradlew / gradlew.bat    # Gradle wrapper
 ```
 
-## License
+## Licencia
 
-This project is released under the **MIT License**. See the [`LICENSE`](LICENSE) file for details.
-
----
-
-## Acknowledgments
-
-- The Flipper Zero project for functional inspiration, and the community **Flipper-IRDB** for IR code references.
-- LineageOS and the Android open-source ecosystem.
-- F-Droid for supporting free and open software distribution.
+Este proyecto se publica bajo la **Licencia MIT**. Ver el archivo [`LICENSE`](LICENSE) para más detalles.
 
 ---
 
-## Screenshots
+## Agradecimientos
+
+- Al proyecto Flipper Zero por la inspiración funcional, y a la comunidad **Flipper-IRDB** por las referencias de códigos IR.
+- A LineageOS y al ecosistema open source de Android.
+- A F-Droid por apoyar la distribución de software libre.
+
+---
+
+## Capturas de pantalla
